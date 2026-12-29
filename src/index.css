@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@theme inline {
+  --color-bg: var(--xt-bg);
+  --color-surface: var(--xt-surface);
+  --color-surface-muted: var(--xt-surface-muted);
+  --color-fg: var(--xt-fg);
+  --color-fg-muted: var(--xt-fg-muted);
+  --color-border: var(--xt-border);
+  --color-accent: var(--xt-accent);
+  --color-accent-fg: var(--xt-accent-fg);
+  --color-danger: var(--xt-danger);
+  --color-danger-fg: var(--xt-danger-fg);
+  --color-warning: var(--xt-warning);
+  --color-warning-fg: var(--xt-warning-fg);
+  --color-success: var(--xt-success);
+  --color-success-fg: var(--xt-success-fg);
+  --color-overlay: var(--xt-overlay);
+  --color-ring: var(--xt-ring);
+  --color-accent-text: var(--xt-accent-text);
+  --color-danger-text: var(--xt-danger-text);
+  --color-warning-text: var(--xt-warning-text);
+  --color-success-text: var(--xt-success-text);
+  --font-sans: var(--xt-font-sans);
+  --font-mono: var(--xt-font-mono);
+
+  /* 过渡默认值接到动效 token：200ms + ease-out，prefers-reduced-motion 下归零 */
+  --default-transition-duration: var(--xt-duration-base);
+  --default-transition-timing-function: var(--xt-ease);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--xt-bg);
+    color: var(--xt-fg);
+    font-family: var(--xt-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 数值与单位成列对齐（台账式排版） */
+  .xt-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  /* 页面内的滚动容器统一细滚动条，避免默认滚动条打断分割线 */
+  .xt-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--xt-border) transparent;
+  }
+
+  .xt-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .xt-scroll::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+    background-color: var(--xt-border);
+  }
+
+  .xt-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--xt-fg-muted);
+  }
+
+  /* 焦点可见性：键盘焦点统一走 ring token */
+  :focus-visible {
+    outline: none;
+  }
+}

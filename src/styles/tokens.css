@@ -1,0 +1,106 @@
+/**
+ * 主题 token：浅色为默认值，深色通过 data-theme="dark" 覆盖；
+ * 未显式指定主题时回退到系统偏好。
+ * 视觉方向：中性灰阶 + 单一强调色、1px 分割线、8pt 间距栅格。
+ */
+:root {
+  /* 间距栅格（8pt） */
+  --xt-space-1: 4px;
+  --xt-space-2: 8px;
+  --xt-space-3: 12px;
+  --xt-space-4: 16px;
+  --xt-space-6: 24px;
+  --xt-space-8: 32px;
+
+  /* 动效：仅用于状态反馈，缓动统一 ease-out */
+  --xt-duration-fast: 120ms;
+  --xt-duration-base: 200ms;
+  --xt-duration-slow: 320ms;
+  --xt-ease: ease-out;
+
+  /* 字体：路径、端口、数字使用等宽字体 */
+  --xt-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --xt-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'JetBrains Mono', monospace;
+
+  /* 浅色 */
+  --xt-bg: #f4f5f6;
+  --xt-surface: #ffffff;
+  --xt-surface-muted: #f0f2f3;
+  --xt-fg: #14171a;
+  --xt-fg-muted: #5b636e;
+  --xt-border: #e1e4e7;
+  --xt-accent: #14b8a6;
+  --xt-accent-fg: #042f2e;
+  --xt-danger: #dc2626;
+  --xt-danger-fg: #ffffff;
+  --xt-warning: #b45309;
+  --xt-warning-fg: #ffffff;
+  --xt-success: #15803d;
+  --xt-success-fg: #ffffff;
+  --xt-overlay: rgb(15 18 20 / 0.45);
+
+  /* 焦点环与语义文本色：浅色下满足 WCAG（环 ≥3:1，12px 文本 ≥4.5:1） */
+  --xt-ring: #0d9488;
+  --xt-accent-text: #115e59;
+  --xt-danger-text: #b91c1c;
+  --xt-warning-text: #92400e;
+  --xt-success-text: #166534;
+}
+
+:root[data-theme='dark'] {
+  --xt-bg: #0f1113;
+  --xt-surface: #17191c;
+  --xt-surface-muted: #1f2226;
+  --xt-fg: #e8eaec;
+  --xt-fg-muted: #9aa2ad;
+  --xt-border: #2b2f34;
+  --xt-accent: #2dd4bf;
+  --xt-accent-fg: #042f2e;
+  --xt-danger: #f87171;
+  --xt-danger-fg: #2a0a0a;
+  --xt-warning: #fbbf24;
+  --xt-warning-fg: #2a1a02;
+  --xt-success: #4ade80;
+  --xt-success-fg: #06280f;
+  --xt-overlay: rgb(0 0 0 / 0.6);
+  --xt-ring: #2dd4bf;
+  --xt-accent-text: #2dd4bf;
+  --xt-danger-text: #f87171;
+  --xt-warning-text: #fbbf24;
+  --xt-success-text: #4ade80;
+}
+
+/* 未显式指定主题时跟随系统（需与上方深色保持一致） */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --xt-bg: #0f1113;
+    --xt-surface: #17191c;
+    --xt-surface-muted: #1f2226;
+    --xt-fg: #e8eaec;
+    --xt-fg-muted: #9aa2ad;
+    --xt-border: #2b2f34;
+    --xt-accent: #2dd4bf;
+    --xt-accent-fg: #042f2e;
+    --xt-danger: #f87171;
+    --xt-danger-fg: #2a0a0a;
+    --xt-warning: #fbbf24;
+    --xt-warning-fg: #2a1a02;
+    --xt-success: #4ade80;
+    --xt-success-fg: #06280f;
+    --xt-overlay: rgb(0 0 0 / 0.6);
+    --xt-ring: #2dd4bf;
+    --xt-accent-text: #2dd4bf;
+    --xt-danger-text: #f87171;
+    --xt-warning-text: #fbbf24;
+    --xt-success-text: #4ade80;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --xt-duration-fast: 0ms;
+    --xt-duration-base: 0ms;
+    --xt-duration-slow: 0ms;
+  }
+}

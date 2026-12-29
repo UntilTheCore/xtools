@@ -1,0 +1,71 @@
+# xtools 打包配置（electron-builder 26）
+# 产物统一输出到 release/；一期不做自动更新、不使用代码签名证书。
+
+appId: com.xtools.app
+productName: xtools
+
+directories:
+  output: release
+
+# Electron 二进制走国内镜像：GitHub Releases 直连会超时。
+# @electron/get 默认按下载 URL 分目录缓存，不配置镜像时每次都按 GitHub URL 查找缓存 → 缓存永远不命中。
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+
+# 只打包构建产物：渲染进程 dist/、主进程与预加载 dist-electron/、package.json。
+# 源码与 resources/ 不进入 app.asar（图标通过 extraResources 单独复制）。
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+
+# 主进程按 process.resourcesPath/icons/<name> 解析图标（见 electron/main.ts 的 resolveIconPath），
+# 因此必须把 resources/icons 整体复制到应用 resources 下的 icons 目录。
+extraResources:
+  - from: resources/icons
+    to: icons
+
+win:
+  icon: resources/icons/icon.ico
+  target:
+    - nsis
+    - zip
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+
+mac:
+  icon: resources/icons/icon.icns
+  category: public.app-category.developer-tools
+  # 构建期即做 ad-hoc 签名：DMG 内的 .app 已签名，用户不会看到"应用已损坏"。
+  # hardenedRuntime 默认开启，与 ad-hoc 签名组合需要 com.apple.security.cs.disable-library-validation 权限；
+  # 一期不提供任何 entitlements，因此显式关闭 hardenedRuntime。
+  identity: "-"
+  hardenedRuntime: false
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+
+# ── 预留（保持注释，一期不启用）─────────────────────────────────────
+# 自动更新：接入 electron-updater 后取消注释，并把 url 指向实际更新服务器。
+# publish:
+#   provider: generic
+#   url: https://updates.example.com/xtools/
+#   channel: latest
+#
+# 代码签名与公证：公开分发前必须使用 Developer ID Application 证书签名并完成 Apple 公证。
+# 未配置 identity 时，electron-builder 找不到证书会直接跳过签名（不会自动 ad-hoc 签名）；
+# 若只想在构建期做 ad-hoc 签名，可把 mac.identity 设为 "-"
+# （此时需同时提供 com.apple.security.cs.disable-library-validation 权限，或关闭 hardenedRuntime）。
+# mac:
+#   identity: "Developer ID Application: <团队名> (<TEAMID>)"
+#   hardenedRuntime: true
+#   gatekeeperAssess: false
+#   entitlements: build/entitlements.mac.plist
+#   entitlementsInherit: build/entitlements.mac.plist
+#   notarize:
+#     teamId: <TEAMID>

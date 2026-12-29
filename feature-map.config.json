@@ -1,0 +1,6 @@
+{
+  "index": "docs/FEATURE_MAP.md",
+  "docsDir": "docs/features",
+  "coverageRoots": ["src", "electron"],
+  "ignore": []
+}
